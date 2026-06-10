@@ -24,6 +24,7 @@
         <link rel="stylesheet" href="{{ asset('zendo_assets/css/nivo-lightbox.css') }}">
         <link rel="stylesheet" href="{{ asset('zendo_assets/css/nivo_themes/default/default.css') }}">
         <link rel="stylesheet" href="{{ asset('zendo_assets/css/style.css') }}">
+    
         <!-- <link href='https://fonts.googleapis.com/css?family=Roboto:400,500' rel='stylesheet' type='text/css'> -->
     </head>
     <body>
@@ -84,27 +85,9 @@
         </div> --}}
 
         <!-- navigation section -->
-      <header>
-        <a href="#" class="logo"><img src="{{ asset('zendo_assets/images/logo.png') }}" alt="Foodie Logo">SK</a>
-        <div class='bx bx-menu' id="menu-icon"></div>
-
-         <ul class="nav navbar-nav navbar-right">
-
-                <li><a href="/" class="smoothScroll">Home</a></li>
-                <!-- <li><a href="/categories" class="smoothScroll">Categories</a></li> -->
-                <li><a href="/menus" class="smoothScroll">Special Menu</a></li>
-                <li><a href="/reservations/step-one" class="smoothScroll">Reservation</a></li>
-                <li><a href="/contact" class="smoothScroll">Contact</a></li>
-
-                <li>
-                    <a href="/reservations/step-one" class="book-btn">
-                       <i class="fa-solid fa-calendar-days"></i>
-                          &ensp; Book a Table
-                    </a>
-                </li>
-
-            </ul>
-    </header>
+      <!-- <header>
+      
+    </header> -->
 
         <div class="font-sans text-gray-900 antialiased min-h-screen">
             {{ $slot }}
@@ -155,7 +138,7 @@
             </div>
         </footer> --}}
 
-        <footer class="parallax-section">
+        <!-- <footer class="parallax-section">
             <div class="container">
                 <div class="row">
                     <div class="col-md-4 col-sm-4 wow fadeInUp" data-wow-delay="0.6s">
@@ -187,7 +170,7 @@
                     </div>
                 </div>
             </div>
-        </footer>
+        </footer> -->
 
         <!-- JAVASCRIPT JS FILES -->
         <script src="{{ asset('zendo_assets/js/jquery.js') }}"></script>

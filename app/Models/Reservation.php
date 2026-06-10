@@ -16,7 +16,8 @@ class Reservation extends Model
         'tel_number',
         'res_date',
         'table_id',
-        'guest_number'
+        'guest_number',
+        'description'
     ];
 
     protected $dates = [

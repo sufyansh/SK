@@ -18,8 +18,10 @@ class MenuController extends Controller
      */
     public function index()
     {
-        $menus = Menu::all();
-        return view('admin.menus.index', compact('menus'));
+        $menus = Menu::with('categories')->get();
+        $categories = Category::all();
+
+        return view('menus.index', compact('menus', 'categories'));
     }
 
     /**
@@ -41,14 +43,15 @@ class MenuController extends Controller
      */
     public function store(MenuStoreRequest $request)
     {
-        // dd($_POST);
+        
         $image = $request->file('image')->store('public/menus');
 
         $menu = Menu::create([
             'name' => $request->name,
             'price' => $request->price,
             'description' => $request->description,
-            'image' => $image
+            'image' => $image,
+            'is_special' => $request->has('is_special') ? 'yes' : 'no',
         ]);
 
         if ($request->has('categories')) {
@@ -93,7 +96,8 @@ class MenuController extends Controller
         $request->validate([
             'name' => 'required',
             'description' => 'required',
-            'price' => 'required'
+            'price' => 'required',
+            
         ]);
 
         $image = $menu->image;
@@ -107,7 +111,8 @@ class MenuController extends Controller
             'name' => $request->name,
             'description' => $request->description,
             'image' => $image,
-            'price' => $request->price
+            'price' => $request->price,
+            'is_special' => $request->has('is_special') ? 'yes' : 'no',
         ]);
 
         if ($request->has('categories')) {

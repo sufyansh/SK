@@ -31,6 +31,9 @@
                         Price
                         </th>
                         <th scope="col" class="px-6 py-3">
+                        Special Dish
+                        </th>
+                        <th scope="col" class="px-6 py-3">
                         <span class="sr-only">Edit</span>
                         </th>
                         </tr>
@@ -51,16 +54,19 @@
                         <td class="px-6 py-4">
                         {{ $menu->price }}
                         </td>
+                        <td class="px-6 py-4">
+                        {{ $menu->is_special  }}
+                        </td>
                         <td class="px-6 py-4 text-right">
                             <div class="flex space-x-2">
                                 <a href="{{ route('admin.menus.edit', $menu->id) }}" class="font-medium text-white hover:underline bg-green-500 hover:bg-green-700 rounded-lg px-4 py-2">Edit</a>
-                                <form class="px-4 py-2 bg-red-500 hover:bg-red-700 rounded-lg text-white"
+                                <form 
                                     action="{{ route('admin.menus.destroy', $menu->id) }}"
                                     method="post"
                                     onsubmit="return confirm('Are you sure?');">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit">Delete</button>
+                                    <button type="submit" class="px-4 py-2 bg-red-500 hover:bg-red-700 rounded-lg text-white">Delete</button>
                                 </form>
                             </div>
                         </td>

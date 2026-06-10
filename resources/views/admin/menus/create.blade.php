@@ -7,64 +7,168 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+
+            {{-- Back Button --}}
             <div class="flex justify-start m-2 p-2">
-                <a href="{{ route('admin.menus.index') }}" class="px-4 py-2 bg-indigo-500 hover:bg-indigo-700 rounded-lg text-white">All Menus</a>
+                <a href="{{ route('admin.menus.index') }}"
+                   class="px-4 py-2 bg-indigo-500 hover:bg-indigo-700 rounded-lg text-white">
+                    All Menus
+                </a>
             </div>
 
-            <div class="flex flex-col m-4 p-4 bg-slate-100 px-6 py-6">
+            {{-- Form Container --}}
+            <div class="flex flex-col m-4 p-6 bg-white shadow rounded-lg">
 
-                <form method="POST" action="{{ route('admin.menus.store') }}" enctype="multipart/form-data">
+                <form method="POST"
+                      action="{{ route('admin.menus.store') }}"
+                      enctype="multipart/form-data"
+                      class="space-y-6">
+
                     @csrf
-                    <div class="mb-6">
-                        <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300">Name</label>
-                        <input type="text" id="name" name="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 @error('name') border-red-400 @enderror">
+
+                    {{-- Name --}}
+                    <div>
+                        <label for="name"
+                               class="block mb-2 text-sm font-medium text-gray-700">
+                            Name
+                        </label>
+
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               value="{{ old('name') }}"
+                               class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500
+                               @error('name') border-red-400 @enderror">
+
                         @error('name')
-                            <div class="text-sm text-red-400">{{ $message }}</div>
+                            <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <div class="mb-6">
-                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300" for="image">Image</label>
-                        <input class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 @error('image') border-red-400 @enderror" aria-describedby="image_help" id="image" name="image" type="file">
+                    {{-- Image --}}
+                    <div>
+                        <label for="image"
+                               class="block mb-2 text-sm font-medium text-gray-700">
+                            Image
+                        </label>
+
+                        <input type="file"
+                               id="image"
+                               name="image"
+                               class="w-full text-sm border rounded-lg cursor-pointer bg-gray-50
+                               @error('image') border-red-400 @enderror">
+
                         @error('image')
-                            <div class="text-sm text-red-400">{{ $message }}</div>
+                            <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <div class="mb-6">
-                        <label for="price" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400">Price</label>
-                        <input class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 @error('price') border-red-400 @enderror" aria-describedby="price_help" type="number" min="0.00" max="10000.00" step="0.01" id="price" name="price">
+                    {{-- Price --}}
+                    <div>
+                        <label for="price"
+                               class="block mb-2 text-sm font-medium text-gray-700">
+                            Price
+                        </label>
+
+                        <input type="number"
+                               id="price"
+                               name="price"
+                               step="0.01"
+                               min="0"
+                               value="{{ old('price') }}"
+                               class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500
+                               @error('price') border-red-400 @enderror">
+
                         @error('price')
-                            <div class="text-sm text-red-400">{{ $message }}</div>
+                            <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <div class="mb-6">
-                        <label for="description" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400">Description</label>
-                        <textarea id="description" name="description" rows="4" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 @error('description') border-red-400 @enderror" placeholder="Leave a description..."></textarea>
+                    {{-- Description --}}
+                    <div>
+                        <label for="description"
+                               class="block mb-2 text-sm font-medium text-gray-700">
+                            Description
+                        </label>
+
+                        <textarea id="description"
+                                  name="description"
+                                  rows="4"
+                                  class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500
+                                  @error('description') border-red-400 @enderror"
+                                  placeholder="Leave a description...">{{ old('description') }}</textarea>
+
                         @error('description')
-                            <div class="text-sm text-red-400">{{ $message }}</div>
+                            <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <div class="mb-6">
-                        <label for="categories" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400">Categories</label>
-                        <select multiple id="categories" name="categories[]" class="form-multiselect w-full block @error('categories') border-red-400 @enderror">
-                            @foreach ($categories as $category)
+                    {{-- Categories --}}
+                    <div>
+                        <label for="categories"
+                               class="block mb-2 text-sm font-medium text-gray-700">
+                            Categories
+                        </label>
 
-                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                        <select multiple
+                                id="categories"
+                                name="categories[]"
+                                class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500
+                                @error('categories') border-red-400 @enderror">
+
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}">
+                                    {{ $category->name }}
+                                </option>
                             @endforeach
                         </select>
+
                         @error('categories')
-                            <div class="text-sm text-red-400">{{ $message }}</div>
+                            <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <button type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Submit</button>
-                </form>
+                    {{-- Special Dish Checkbox --}}
+                    <div class="flex items-center gap-3 p-4 bg-gray-50 border rounded-lg">
+                        <input type="checkbox"
+                               id="is_special"
+                               name="is_special"
+                               value="1"
+                               class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
 
+                        <label for="is_special"
+                               class="text-sm font-medium text-gray-700">
+                            Is this a special dish?
+                        </label>
+                    </div>
+
+                    {{-- Submit --}}
+                    <div>
+                        <button type="submit"
+                                class="w-full sm:w-auto px-6 py-2.5 bg-blue-600 text-white rounded-lg
+                                       hover:bg-blue-700 focus:ring-4 focus:ring-blue-300">
+                            Submit
+                        </button>
+                    </div>
+
+                </form>
             </div>
         </div>
     </div>
+
+            <script src="{{ asset('zendo_assets/js/jquery.js') }}"></script>
+
+
+    <script>
+        $(document).ready(function () {
+            $('#is_special').on('change', function () {
+                if ($(this).is(':checked')) {
+                    console.log("Special dish enabled");
+                } else {
+                    console.log("Special dish disabled");
+                }
+            });
+        });
+    </script>
 
 </x-admin-layout>

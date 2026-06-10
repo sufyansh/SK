@@ -9,10 +9,11 @@ class Menu extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'price', 'description', 'image'];
+    protected $fillable = ['name', 'price', 'description', 'image' , 'is_special'];
 
     public function categories()
     {
         return $this->belongsToMany(Category::class, 'category_menu');
     }
+    
 }
