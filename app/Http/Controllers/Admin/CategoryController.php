@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\CategoryStoreRequest;
 use App\Models\Category;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class CategoryController extends Controller
 {
@@ -39,12 +38,18 @@ class CategoryController extends Controller
      */
     public function store(CategoryStoreRequest $request)
     {
-        $image = $request->file('image')->store('public/categories');
+        $file = $request->file('image');
+
+        $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+
+        $file->move(public_path('storage/categories'), $filename);
+
+        $image = 'categories/' . $filename;
 
         Category::create([
             'name' => $request->name,
             'description' => $request->description,
-            'image' => $image
+            'image' => $image,
         ]);
 
         return to_route('admin.categories.index')->with('success', 'Category created successfully!');
@@ -83,20 +88,30 @@ class CategoryController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'description' => 'required'
+            'description' => 'required',
         ]);
 
         $image = $category->image;
 
         if ($request->hasFile('image')) {
-            Storage::delete($category->image);
-            $image = $request->file('image')->store('public/store');
+            // Delete old image
+            if ($category->image && file_exists(public_path('storage/' . $category->image))) {
+                unlink(public_path('storage/' . $category->image));
+            }
+
+            $file = $request->file('image');
+
+            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+
+            $file->move(public_path('storage/categories'), $filename);
+
+            $image = 'categories/' . $filename;
         }
 
         $category->update([
             'name' => $request->name,
             'description' => $request->description,
-            'image' => $image
+            'image' => $image,
         ]);
 
         return to_route('admin.categories.index')->with('success', 'Category updated successfully!');
@@ -110,7 +125,10 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
-        Storage::delete($category->image);
+        if ($category->image && file_exists(public_path('storage/' . $category->image))) {
+            unlink(public_path('storage/' . $category->image));
+        }
+
         $category->menus()->detach();
         $category->delete();
 

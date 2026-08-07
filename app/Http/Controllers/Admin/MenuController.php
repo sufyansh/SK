@@ -21,7 +21,7 @@ class MenuController extends Controller
         $menus = Menu::with('categories')->get();
         $categories = Category::all();
 
-        return view('menus.index', compact('menus', 'categories'));
+        return view('admin.menus.index', compact('menus', 'categories'));
     }
 
     /**

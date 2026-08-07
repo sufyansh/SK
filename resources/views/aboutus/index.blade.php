@@ -53,7 +53,7 @@
         </nav>
 
         <!-- Mobile backdrop -->
-        <div class="menu-overlay" id="menuOverlay"></div>
+        <!-- <div class="menu-overlay" id="menuOverlay"></div> -->
 
         <!-- Mobile drawer -->
         <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu">

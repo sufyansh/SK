@@ -28,12 +28,12 @@
           </div>
 
           <ul class="nav-links">
-            <li><a href="/" class="active">HOME</a></li>
-            <li><a href="/about">ABOUT US</a></li>
-            <li><a href="/menus">MENU</a></li>
-            <li><a href="/gallery">GALLERY</a></li>
-            <li><a href="/reservations/step-one">RESERVATION</a></li>
-            <li><a href="/contact">CONTACT</a></li>
+            <li><a href="/"  data-page="home">HOME</a></li>
+            <!-- <li><a href="/#about" data-page="about">ABOUT US</a></li> -->
+            <li><a href="/menus" class="active" data-page="menu">MENU</a></li>
+            <!-- <li><a href="/#gallery" data-page="gallery">GALLERY</a></li> -->
+            <li><a href="/reservations/step-one" data-page="reservation">RESERVATION</a></li>
+            <!-- <li><a href="/#contact" data-page="contact">CONTACT</a></li> -->
           </ul>
 
           <a href="/reservations/step-one" class="book-btn">
@@ -62,12 +62,13 @@
             <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
           </div>
           <ul class="mobile-nav-links" id="mobileNavLinks">
-            <li><a href="/" class="active" data-page="home">HOME</a></li>
-            <li><a href="/menus" data-page="menu">MENU</a></li>
-            <li><a href="#" data-page="gallery">GALLERY</a></li>
-            <li><a href="/reservations/step-one" data-page="reservation">RESERVATION</a></li>
-            <li><a href="/contact" data-page="contact">CONTACT</a></li>
-          </ul>
+              <li><a href="/"  data-page="home">HOME</a></li>
+              <!-- <li><a href="/#about" data-page="about">ABOUT US</a></li> -->
+              <li><a href="/menus" class="active" data-page="menu">MENU</a></li>
+              <!-- <li><a href="/#gallery" data-page="gallery">GALLERY</a></li> -->
+              <li><a href="/reservations/step-one" data-page="reservation">RESERVATION</a></li>
+              <!-- <li><a href="/#contact" data-page="contact">CONTACT</a></li> -->
+            </ul>
           <a href="/reservations/step-one" class="mobile-book-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="4" width="18" height="17" rx="2"/>
@@ -108,10 +109,10 @@
                         <div class="menu-card">
 
                             {{-- IMAGE --}}
-                            <div class="menu-card-img mc1">
+                            <div class="menu-card-img ">
                                 <img src="{{ Storage::url($menu->image) }}"
                                     alt="{{ $menu->name }}"
-                                    style="width:100%; height:100%; object-fit:cover; border-radius:10px;">
+                                    style="width:40%; height:50%; object-fit:cover; border-radius:10px;">
                             </div>
 
                             {{-- BODY --}}

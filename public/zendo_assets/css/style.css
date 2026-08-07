@@ -21,8 +21,15 @@
     /* font-family: 'Stardom', sans-serif; */
   /* font-weight: 400; */
 }
+html {
+  scroll-behavior: smooth;
+}
 
-
+#about,
+#gallery,
+#contact {
+  scroll-margin-top: 120px;
+}
    :root {
       --cream:       #f2e2c0;
       --cream-light: #faf3e2;
@@ -40,7 +47,7 @@
        HERO WRAPPER
     ══════════════════════════════════════ */
     .hero {
-      min-height: 100vh;
+      /* min-height: 100vh; */
       background: var(--cream-light);
       background-image:
         /* parchment texture */
@@ -158,7 +165,7 @@
     }
     .nav-links a {
       font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
+      font-size: 1.50rem;
       font-weight: 600;
       letter-spacing: .13em;
       color: var(--brown-text);
@@ -242,7 +249,7 @@
 
     .hero-subheading {
       font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
+      font-size: 1.50rem;
       font-weight: 700;
       letter-spacing: .18em;
       color: var(--gold);
@@ -267,7 +274,7 @@
     }
 
     .hero-desc {
-      font-size: 1.2rem;
+      font-size: 1.50rem;
       color: #5a3a1a;
       line-height: 1.7;
       margin-bottom: 36px;
@@ -491,7 +498,7 @@
     .mobile-book-btn svg { width: 15px; height: 15px; }
 
     /* overlay backdrop */
-    .menu-overlay {
+    /* .menu-overlay {
       display: none;
       position: fixed;
       inset: 0;
@@ -500,7 +507,7 @@
       opacity: 0;
       transition: opacity .35s ease;
     }
-    .menu-overlay.open { opacity: 1; }
+    .menu-overlay.open { opacity: 1; } */
 
     /* ─── RESPONSIVE ─── */
     @media (max-width: 900px) {
@@ -513,7 +520,8 @@
       .nav-divider { margin: 0 24px; }
       .hamburger  { display: flex; }
       .mobile-menu { display: flex; }
-      .menu-overlay { display: none; }
+      .hero-right { display: none;}
+      /* .menu-overlay { display: none; } */
     }
 
 
@@ -1265,7 +1273,7 @@ header .book-btn {
     /* spice grid */
     .spices-grid {
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       gap: 0;
     }
 
@@ -1275,7 +1283,7 @@ header .book-btn {
       gap: 14px;
       padding: 0 32px;
       flex: 1;
-      max-width: 240px;
+      max-width: 300px;
       position: relative;
     }
 
@@ -1297,7 +1305,7 @@ header .book-btn {
     }
 
     /* emoji-based placeholder illustrations */
-    .spice-icon {
+    /* .spice-icon {
       width: 64px;
       height: 64px;
       font-size: 42px;
@@ -1305,13 +1313,27 @@ header .book-btn {
       text-align: center;
       flex-shrink: 0;
       filter: drop-shadow(0 2px 4px rgba(0,0,0,.25));
+    } */
+
+    .spice-icon {
+      width: 64px;
+      height: 64px;
+      line-height: 64px;
+      text-align: center;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,.25));
     }
 
+    .spice-icon img {
+      width: 64px;       /* same as font-size */
+      height: 64px;      /* keep proportions */
+      vertical-align: middle;
+    }
     .spice-info { flex: 1; }
 
     .spice-name {
       font-family: 'Cinzel', serif;
-      font-size: 1.1rem;
+      font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: .12em;
       color: var(--text-dark);
@@ -1319,7 +1341,7 @@ header .book-btn {
     }
 
     .spice-desc {
-      font-size: .88rem;
+      font-size: 1rem;
       color: #5a3a1a;
       line-height: 1.45;
     }
@@ -1361,13 +1383,13 @@ header .book-btn {
     /* features grid */
     .features-grid {
       display: flex;
-      justify-content: center;
+      justify-content: space-around;
       gap: 0;
     }
 
     .feature-item {
       flex: 1;
-      max-width: 220px;
+      max-width: 300px;
       text-align: center;
       padding: 0 24px;
       position: relative;
@@ -1412,7 +1434,7 @@ header .book-btn {
     }
 
     /* ─── RESPONSIVE ──────────────────────────────────────── */
-    @media (max-width: 900px) {
+    @media (max-width: 1024px) {
       .spices-grid, .features-grid {
         flex-wrap: wrap;
         justify-content: center;
@@ -1518,24 +1540,22 @@ header .book-btn {
       flex-direction: column;
     }
 
-    .dish-img-wrap {
+  .dish-img-wrap {
       width: 100%;
-      aspect-ratio: 1 / 0.85;
-      border-radius: 6px 6px 0 0;
-      overflow: hidden;
-      border: 1.5px solid rgba(176,120,48,.3);
-    }
-
-    /* Food photo placeholders using CSS art */
-    .dish-photo {
-      width: 100%;
-      height: 100%;
+      height: 220px;
       display: flex;
-      align-items: center;
       justify-content: center;
-      font-size: 64px;
-      transition: transform .4s ease;
-    }
+      align-items: center;
+      border-radius: 6px 6px 0 0;
+      border: 1.5px solid rgba(176,120,48,.3);
+      /* background: #fff; */
+  }
+
+  .dish-photo {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+  }
     .dish-card:hover .dish-photo { transform: scale(1.06); }
 
     .fish-curry   { background: linear-gradient(135deg, #c0440a 0%, #e06820 50%, #a83010 100%); }
@@ -1548,6 +1568,7 @@ header .book-btn {
       padding: 12px 4px 0;
       flex: 1;
       display: flex;
+      align-items: center;
       flex-direction: column;
     }
 
@@ -1572,7 +1593,7 @@ header .book-btn {
       font-size: 1.25rem;
       font-weight: 700;
       color: var(--price);
-      margin-top: 8px;
+      /* margin-top: 8px; */
     }
 
     /* ══════════════════════════════════════
@@ -1585,7 +1606,7 @@ header .book-btn {
     }
 
     /* LEFT — houseboat image */
-    .about-image {
+    /* .about-image {
       position: relative;
       overflow: hidden;
       background:
@@ -1594,15 +1615,28 @@ header .book-btn {
       display: flex;
       align-items: flex-end;
       justify-content: center;
-    }
+    } */
 
     /* Kerala scenery SVG illustration */
-    .about-image svg {
+    /* .about-image svg {
       position: absolute;
       bottom: 0; left: 0;
       width: 100%; height: 100%;
-    }
+    } */
 
+    .about-image {
+    width: 100%;
+    overflow: hidden;
+    /* border-radius: 10px; */
+  }
+
+  .about-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover; /* or contain */
+      /* border-radius: 10px; */
+  }
     /* spice bowls overlay */
     .spice-overlay {
       position: absolute;
@@ -1641,12 +1675,12 @@ header .book-btn {
       margin-bottom: 16px;
     }
 
-    .about-para {
+    /* .about-para {
       font-size: 1.1rem;
       color: var(--text-mid);
       line-height: 1.7;
       margin-bottom: 24px;
-    }
+    } */
 
     .read-more-btn {
       display: inline-block;
@@ -1697,7 +1731,7 @@ header .book-btn {
       font-family: 'Cinzel', serif;
       font-size: 1.5rem;
       font-weight: 700;
-      letter-spacing: .1em;
+      letter-spacing: .1em;   
       color: var(--text-dark);
       margin-bottom: 3px;
     }
@@ -1997,14 +2031,22 @@ header .book-btn {
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1.2fr 1.4fr;
+      grid-template-columns: 1.4fr 1.4fr 1.4fr;
       gap: 32px;
       padding-bottom: 32px;
       border-bottom: 1px solid rgba(176,120,48,.3);
     }
 
     /* col 1 brand */
-    .footer-brand {}
+    .opening-hours {
+      /* background-color: #f9f9f9; */
+      padding: 1rem;
+      border-radius: 6px;
+    }
+    .footer-brand {
+       padding: 1rem;
+      border-radius: 6px;
+    }
     .brand-logo {
       display: flex;
       align-items: center;
@@ -2021,7 +2063,7 @@ header .book-btn {
     }
     .brand-name {
       font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--text-dark);
       line-height: 1.1;
@@ -2038,7 +2080,7 @@ header .book-btn {
       margin: 10px 0 12px;
     }
     .brand-desc {
-      font-size: .88rem;
+      font-size: 1.2rem;
       color: var(--text-mid);
       line-height: 1.6;
       margin-bottom: 16px;
@@ -2065,7 +2107,7 @@ header .book-btn {
     /* col headers */
     .footer-col-title {
       font-family: 'Cinzel', serif;
-      font-size: .8rem;
+      font-size: 1.8rem;
       font-weight: 700;
       letter-spacing: .14em;
       color: var(--text-dark);
@@ -2088,13 +2130,13 @@ header .book-btn {
     .hours-row {
       display: flex;
       justify-content: space-between;
-      font-size: .87rem;
+      font-size: 1.2rem;
       color: var(--text-mid);
       margin-bottom: 6px;
     }
     .hours-row span:first-child { font-weight: 500; color: var(--text-dark); }
     .hours-note {
-      font-size: .82rem;
+      font-size: 1.2rem;
       color: var(--gold);
       margin-top: 8px;
       font-style: italic;
@@ -2105,7 +2147,7 @@ header .book-btn {
       display: flex;
       gap: 10px;
       margin-bottom: 10px;
-      font-size: .87rem;
+      font-size: 1.2rem;
       color: var(--text-mid);
       align-items: flex-start;
     }
@@ -2117,6 +2159,11 @@ header .book-btn {
       margin-top: 1px;
     }
 
+    .contact-text { line-height: 1.4; font-size: 1.2rem;  color: var(--text-mid); }
+    .contact-text a {
+      color: inherit;       /* keep same text color */
+      text-decoration: none; /* remove underline */
+    }
     /* map placeholder */
     .map-box {
       margin-top: 14px;
@@ -2142,7 +2189,7 @@ header .book-btn {
     }
 
     /* ─── RESPONSIVE ─── */
-    @media (max-width: 900px) {
+    @media (max-width: 1024px) {
       .gallery-grid { grid-template-columns: repeat(3,1fr); }
       .footer-grid  { grid-template-columns: 1fr 1fr; }
       .testimonial-card { flex: 0 0 calc(50% - 8px); }
@@ -2251,7 +2298,7 @@ header .book-btn {
     .menu-tab.active { background: var(--brown-dark); color: var(--gold-light); }
 
     .menu-panel { display: none; }
-    .menu-panel.active { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .menu-panel.active { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
 
     .menu-card {
       background: rgba(255,255,255,.5); border: 1px solid rgba(176,120,48,.28);
@@ -2260,7 +2307,8 @@ header .book-btn {
     }
     .menu-card:hover { box-shadow: 0 6px 24px rgba(100,60,10,.18); transform: translateY(-3px); }
     .menu-card-img {
-      width: 100%; aspect-ratio: 4/3;
+      width: 100%; 
+      /* aspect-ratio: 4/3; */
       display: flex; align-items: center; justify-content: center;
       font-size: 52px; transition: transform .4s;
     }
@@ -2277,7 +2325,7 @@ header .book-btn {
 
     .menu-card-body { padding: 14px 14px 12px; }
     .menu-card-name {
-      font-family: 'Cinzel', serif; font-size: .68rem; font-weight: 700;
+      font-family: 'Cinzel', serif; font-size: 1.6  rem; font-weight: 700;
       letter-spacing: .1em; color: var(--brown-text); margin-bottom: 5px;
     }
     .menu-card-desc { font-size: .85rem; color: #6a4020; line-height: 1.45; }
@@ -2285,7 +2333,7 @@ header .book-btn {
       display: flex; align-items: center; justify-content: space-between;
       padding: 8px 14px 12px;
     }
-    .menu-card-price { font-family: 'Cinzel', serif; font-size: .88rem; font-weight: 700; color: var(--price); }
+    .menu-card-price { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700; color: var(--price); }
     .add-btn {
       font-family: 'Cinzel', serif; font-size: .58rem; font-weight: 700; letter-spacing: .1em;
       color: var(--cream-light); background: var(--brown-dark); border: none;
@@ -2456,7 +2504,7 @@ header .book-btn {
       color: var(--brown-text); margin-bottom: 10px;
     }
     .about-divider { width: 50px; height: 2px; background: var(--gold); margin-bottom: 18px; }
-    .about-para { font-size: .95rem; color: #5a3a1a; line-height: 1.75; margin-bottom: 16px; }
+    .about-para { font-size: 1.2rem; color: #5a3a1a; line-height: 1.75; margin-bottom: 16px; }
 
     .about-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin: 28px 0; }
     .stat-box {
@@ -2475,8 +2523,8 @@ header .book-btn {
       background: rgba(200,146,42,.08);
     }
     .feat-icon svg { width: 20px; height: 20px; }
-    .feat-title { font-family: 'Cinzel', serif; font-size: .66rem; font-weight: 700; letter-spacing: .1em; color: var(--brown-text); margin-bottom: 2px; }
-    .feat-sub { font-size: .85rem; color: #7a5030; }
+    .feat-title { font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; letter-spacing: .1em; color: var(--brown-text); margin-bottom: 2px; }
+    .feat-sub { font-size: 1.2rem; color: #7a5030; }
 
     
      #sec-gallery {
@@ -2570,7 +2618,7 @@ header .book-btn {
       text-align: center;
     }
 
-     @media (max-width: 960px) {
+     @media (max-width: 1024px) {
       #sec-home { grid-template-columns: 1fr; padding: 30px 28px; }
       .hero-right { height: 300px; }
       .hero-oval { width: 280px; height: 260px; }
@@ -2585,10 +2633,12 @@ header .book-btn {
       .hamburger { display: flex; }
       .mobile-menu { display: flex; }
       .menu-overlay { display: block; }
+      .footer-brand { width: 350px; }
     }
     @media (max-width: 600px) {
       .menu-panel.active { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .about-stats { grid-template-columns: repeat(3,1fr); }
       .gallery-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-brand { width: 350px; }
     }

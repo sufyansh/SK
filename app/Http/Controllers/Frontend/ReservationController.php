@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Frontend;
-
+use App\Services\WhatsAppService;
 use App\Helpers\Constant;
 use App\Http\Controllers\Controller;
 use App\Models\Reservation;
@@ -32,7 +32,7 @@ class ReservationController extends Controller
             'guest_number' => ['required'],
             'description' => ['nullable']
         ]);
-
+   
         $reservation = $request->session()->get('reservation', new Reservation());
 
         $reservation->fill($validated);
@@ -56,13 +56,13 @@ class ReservationController extends Controller
         $validated = $request->validate([
             'table_id' => ['required']
         ]);
-
+       
         $reservation = $request->session()->get('reservation');
 
         $reservation->fill($validated);
 
         $reservation->save();
-
+            // $whatsAppService->sendReservationNotification($reservation);
         $request->session()->forget('reservation');
 
         return response()->json([

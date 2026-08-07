@@ -53,7 +53,7 @@
         </nav>
 
         <!-- Mobile backdrop -->
-        <div class="menu-overlay" id="menuOverlay"></div>
+        <!-- <div class="menu-overlay" id="menuOverlay"></div> -->
 
         <!-- Mobile drawer -->
         <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu">
@@ -91,17 +91,16 @@
     <div class="contact-info">
       <div class="contact-info-box">
         <h4>GET IN TOUCH</h4>
-        <div class="contact-row"><span class="c-icon">📍</span><span class="c-text">123 Spice Street, Flavor City,<br>California, USA – 90001</span></div>
-        <div class="contact-row"><span class="c-icon">📞</span><span class="c-text">+1 (555) 123-4567</span></div>
-        <div class="contact-row"><span class="c-icon">✉️</span><span class="c-text">info@spiceskerala.com</span></div>
-        <div class="contact-row"><span class="c-icon">🌐</span><span class="c-text">www.spiceskerala.com</span></div>
+        <div class="contact-row"><span class="c-icon">📍</span><span class="c-text">Via Bruno Buozzi, 28R, <br>Genova GE, Italy – 16126</span></div>
+        <div class="contact-row"><span class="c-icon">📞</span><span class="c-text">+39 010 123 4567</span></div>
+        <div class="contact-row"><span class="c-icon">✉️</span><span class="c-text">spiceskerala2025@gmail.com</span></div>
+        <div class="contact-row"><span class="c-icon">🌐</span><span class="c-text">https://spiceskeralaristoranteindiano.com</span></div>
       </div>
       <div class="contact-info-box">
         <h4>OPENING HOURS</h4>
-        <div class="contact-row" style="justify-content:space-between;"><span class="c-text" style="font-weight:600;color:var(--brown-text);">Mon – Thu</span><span class="c-text">11:30 AM – 10:30 PM</span></div>
-        <div class="contact-row" style="justify-content:space-between;"><span class="c-text" style="font-weight:600;color:var(--brown-text);">Fri – Sat</span><span class="c-text">11:30 AM – 11:00 PM</span></div>
-        <div class="contact-row" style="justify-content:space-between;"><span class="c-text" style="font-weight:600;color:var(--brown-text);">Sunday</span><span class="c-text">11:30 AM – 10:00 PM</span></div>
-        <p style="font-size:.82rem;color:var(--gold);margin-top:8px;font-style:italic;">We are open all days</p>
+        <div class="contact-row" style="justify-content:space-between;"><span class="c-text" style="font-weight:600;color:var(--brown-text);">Mon – Wed</span><span class="c-text">10:30 AM – 3:30 PM | 6:00 PM – 10:30 PM</span></div>
+        <div class="contact-row" style="justify-content:space-between;"><span class="c-text" style="font-weight:600;color:var(--brown-text);">Sat – Sun</span><span class="c-text">10:30 AM – 3:30 PM | 6:00 PM – 10:30 PM</span></div>
+        <p style="font-size:.82rem;color:var(--gold);margin-top:8px;font-style:italic;">Closed every Thursday</p>
       </div>
       <div class="contact-info-box">
         <h4>FIND US</h4>

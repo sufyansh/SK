@@ -28,12 +28,12 @@
           </div>
 
           <ul class="nav-links">
-            <li><a href="/" class="active">HOME</a></li>
-            <li><a href="/about">ABOUT US</a></li>
-            <li><a href="/menus">MENU</a></li>
-            <li><a href="/gallery">GALLERY</a></li>
-            <li><a href="/reservations/step-one">RESERVATION</a></li>
-            <li><a href="/contact">CONTACT</a></li>
+            <li><a href="/" data-page="home">HOME</a></li>
+            <!-- <li><a href="/#about" data-page="about">ABOUT US</a></li> -->
+            <li><a href="/menus" data-page="menu">MENU</a></li>
+            <!-- <li><a href="/#gallery" data-page="gallery">GALLERY</a></li> -->
+            <li><a href="/reservations/step-one" class="active" data-page="reservation">RESERVATION</a></li>
+            <!-- <li><a href="/#contact" data-page="contact">CONTACT</a></li> -->
           </ul>
 
           <a href="/reservations/step-one" class="book-btn">
@@ -53,7 +53,7 @@
         </nav>
 
         <!-- Mobile backdrop -->
-        <div class="menu-overlay" id="menuOverlay"></div>
+        <!-- <div class="menu-overlay" id="menuOverlay"></div> -->
 
         <!-- Mobile drawer -->
         <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu">
@@ -61,13 +61,14 @@
             <span class="mobile-menu-brand">SPICES KERALA</span>
             <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
           </div>
-          <ul class="mobile-nav-links" id="mobileNavLinks">
-            <li><a href="/" class="active" data-page="home">HOME</a></li>
+        <ul class="mobile-nav-links" id="mobileNavLinks">
+            <li><a href="/"  data-page="home">HOME</a></li>
+            <!-- <li><a href="/#about" data-page="about">ABOUT US</a></li> -->
             <li><a href="/menus" data-page="menu">MENU</a></li>
-            <li><a href="#" data-page="gallery">GALLERY</a></li>
-            <li><a href="/reservations/step-one" data-page="reservation">RESERVATION</a></li>
-            <li><a href="/contact" data-page="contact">CONTACT</a></li>
-          </ul>
+            <!-- <li><a href="/#gallery" data-page="gallery">GALLERY</a></li> -->
+            <li><a href="/reservations/step-one" class="active" data-page="reservation">RESERVATION</a></li>
+            <!-- <li><a href="/#contact" data-page="contact">CONTACT</a></li> -->
+            </ul>
           <a href="/reservations/step-one" class="mobile-book-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="4" width="18" height="17" rx="2"/>
@@ -141,6 +142,10 @@
                             value="{{ $reservation ? \Carbon\Carbon::parse($reservation->res_date)->format('Y-m-d\TH:i') : '' }}"
                         >
                       </div>
+                       <div class="form-group full">
+                      <label class="form-label">SPECIAL REQUESTS</label>
+                      <textarea id="description" class="form-textarea" placeholder="Any special requests or notes for us…"></textarea>
+                      </div>             
                   </div>
                   <button class="form-next" onclick="resNext(1)">NEXT STEP →</button>
                   </div>
@@ -184,10 +189,7 @@
                           <option>Nut Allergy</option>
                       </select> -->
                       </div>
-                      <div class="form-group full">
-                      <label class="form-label">SPECIAL REQUESTS</label>
-                      <textarea id="description" class="form-textarea" placeholder="Any special requests or notes for us…"></textarea>
-                      </div>
+                     
                   </div>
                    
                     <div id="step2-buttons" style="display:none;">

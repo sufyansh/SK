@@ -7,25 +7,7 @@ $(window).load(function () {
 /* HTML document is loaded. DOM is ready. 
 -------------------------------------------*/
 $(function () {
-    //      let menu = document.querySelector('#menu-icon');
-    //     let navbar = document.querySelector('.nav.navbar-nav.navbar-right');
 
-    //     menu.onclick = () => {
-    //         navbar.classList.toggle('active');
-    //     };
-
-    //     window.onscroll = () => {
-    //         navbar.classList.remove('active');
-    //     };
-    // let header = document.querySelector("header");
-    // let menu = document.querySelector("#menu-icon");
-    // let navbar = document.querySelector(".navbar");
-
-    // window.addEventListener("scroll", () => { header.classList.toggle("active", window.scrollY > 0 ); });
-
-    // menu.onclick = () => { navbar.classList.toggle("active"); }
-    // window.onscroll = () => { navbar.classList.remove("active"); }
-  
     /* ════════════════════════════════════════
          HAMBURGER MENU
       ════════════════════════════════════════ */
@@ -36,7 +18,7 @@ $(function () {
 
     function openMenu() {
         mobileMenu.classList.add('open');
-        menuOverlay.classList.add('open');
+        // menuOverlay.classList.add('open');
         hamburger.classList.add('open');
         hamburger.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
@@ -44,7 +26,7 @@ $(function () {
 
     function closeMenu() {
         mobileMenu.classList.remove('open');
-        menuOverlay.classList.remove('open');
+        // menuOverlay.classList.remove('open');
         hamburger.classList.remove('open');
         hamburger.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
@@ -54,11 +36,14 @@ $(function () {
         mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
     });
     mobileClose.addEventListener('click', closeMenu);
-    menuOverlay.addEventListener('click', closeMenu);
+    // menuOverlay.addEventListener('click', closeMenu);
 
     // Close on Escape key
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') closeMenu();
+
+
+
     });
 
     /* ════════════════════════════════════════
@@ -104,6 +89,38 @@ $(function () {
                 closeMenu();
             }, 220);
 
+        });
+    });
+
+
+    function scrollToHashTarget() {
+        if (!window.location.hash) return;
+
+        const id = window.location.hash.substring(1); // "about", "gallery", "contact"
+        const target = document.getElementById(id);
+
+        if (target) {
+            // slight delay lets layout/images settle first
+            setTimeout(() => {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 150);
+
+            setActive(id);
+        }
+    }
+
+    window.addEventListener('load', scrollToHashTarget);
+
+    desktopLinks.forEach(a => {
+        a.addEventListener('click', () => {
+            setActive(a.dataset.page);
+        });
+    });
+
+    mobileLinks.forEach(a => {
+        a.addEventListener('click', () => {
+            setActive(a.dataset.page);
+            setTimeout(() => { closeMenu(); }, 220);
         });
     });
     //   // ------- WOW ANIMATED ------ //
@@ -219,7 +236,7 @@ $(function () {
 
     /* ── MENU TABS ── */
     document.querySelectorAll('.menu-tab').forEach(btn => {
-          const tabs = document.querySelectorAll('.menu-tab');
+        const tabs = document.querySelectorAll('.menu-tab');
         const panels = document.querySelectorAll('.menu-panel');
 
         tabs.forEach(btn => {
@@ -243,7 +260,7 @@ $(function () {
 
     });
 
-   
+
 
 });
 
