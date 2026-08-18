@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Popup;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -23,6 +25,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        View::composer('zendo-welcome', function ($view) {
+            $view->with('popup', Popup::getActive());
+        });
         //
     }
 }

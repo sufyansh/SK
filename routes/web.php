@@ -12,6 +12,7 @@ use App\Http\Controllers\Frontend\ReservationController as FrontendReservationCo
 use App\Http\Controllers\Frontend\WelcomeController;
 use App\Http\Controllers\Frontend\AboutUsController;
 use App\Http\Controllers\Frontend\GalleryController;
+use App\Http\Controllers\Admin\PopupController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -55,6 +56,14 @@ Route::middleware(['auth', 'admin_auth'])->name('admin.')->prefix('admin')->grou
     Route::resource('/menus', MenuController::class);
     Route::resource('/tables', TableController::class);
     Route::resource('/reservations', ReservationController::class);
+     /* Popup CRUD */
+    Route::get   ('popups',          [PopupController::class, 'index'])->name('popups.index');
+    Route::get   ('popups/create',   [PopupController::class, 'create'])->name('popups.create');
+    Route::post  ('popups',          [PopupController::class, 'store'])->name('popups.store');
+    Route::get   ('popups/{popup}/edit', [PopupController::class, 'edit'])->name('popups.edit');
+    Route::put   ('popups/{popup}',  [PopupController::class, 'update']) ->name('popups.update');
+    Route::patch ('popups/{popup}/toggle', [PopupController::class, 'toggle'])->name('popups.toggle');
+    Route::delete('popups/{popup}',  [PopupController::class, 'destroy']) ->name('popups.destroy');
 });
 
 require __DIR__ . '/auth.php';

@@ -1,5 +1,5 @@
 <x-guest-layout>
-
+  <x-site-popup />
     <section class="hero">
           <div class="damask-bg"></div>
 

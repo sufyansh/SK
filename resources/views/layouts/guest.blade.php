@@ -28,7 +28,7 @@
         <!-- <link href='https://fonts.googleapis.com/css?family=Roboto:400,500' rel='stylesheet' type='text/css'> -->
     </head>
     <body>
-
+  <!-- <x-site-popup /> -->
         <!-- preloader section -->
         <section class="preloader">
             <div class="sk-spinner sk-spinner-pulse"></div>
@@ -90,6 +90,7 @@
     </header> -->
 
         <div class="font-sans text-gray-900 antialiased min-h-screen">
+        
             {{ $slot }}
         </div>
 
